@@ -1,6 +1,8 @@
-# hybrid-search-rrf
+# local-news-hybrid-search
 
-Reciprocal Rank Fusion combining pgvector semantic search with PostgreSQL full-text search. Includes a pure-Python implementation for any environment and a PostgreSQL-native implementation benchmarked at 27ms across 3.58M chunks in production.
+Reciprocal Rank Fusion combining pgvector semantic search with PostgreSQL full-text search. Built for searching local news archives — 1.79M articles from 75+ outlets, 218K emails, and 8M+ semantic chunks in a hyperlocal newsroom. Querying "what have other outlets published about Bushwick rezoning?" returns semantically ranked results across the full corpus in 27ms.
+
+Includes a pure-Python implementation for any environment and a PostgreSQL-native implementation benchmarked at 27ms across 3.58M chunks in production.
 
 ## Why Hybrid Search?
 
@@ -8,9 +10,9 @@ Neither vector search nor keyword search is universally best:
 
 | Query Type | Vector Search | Text Search | Hybrid RRF |
 |---|---|---|---|
-| "how to prevent overfitting" | Finds semantically similar docs | May miss if exact terms absent | Best of both |
-| "ts_rank plainto_tsquery GIN" | Misses exact syntax terms | Finds exact function names | Best of both |
-| "embedding vectors for similarity" | Captures concept | Matches keywords | Best of both |
+| "affordable housing programs in Bushwick" | Finds articles about housing lotteries, rezoning, HPD initiatives | May miss if exact phrase absent | Best of both |
+| "CB4 public hearing agenda" | Misses exact board/meeting references | Finds exact committee names | Best of both |
+| "community board meeting rezoning" | Captures civic engagement concept | Matches specific keywords | Best of both |
 
 **RRF Formula:** `rrf_score = 1/(k + vector_rank) + 1/(k + text_rank)` with k=60
 
